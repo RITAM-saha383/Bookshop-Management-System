@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bookshop Management System</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <div class="container">
+        <h1 class="main-title">📖 Bookshop Management System</h1>
+
+        <div class="main-layout">
+
+            <!-- INVENTORY COLUMN -->
+            <div class="inventory-column">
+                <div class="card">
+                    <h2 class="card-title">📚 Book Inventory</h2>
+                    <input type="text" id="search-bar" placeholder="🔍 Search by title, author, or ISBN...">
+                    <div id="book-list" class="book-list-container"></div>
+                </div>
+
+                <!-- ADMIN ADD BOOK FORM -->
+                <div class="card">
+                    <h3 class="card-title">🧑‍💻 Add / Update Book (Admin)</h3>
+                    <form id="add-book-form" class="add-book-form">
+                        <input type="text" id="new-title" placeholder="Title" required>
+                        <input type="text" id="new-author" placeholder="Author" required>
+                        <input type="text" id="new-isbn" placeholder="ISBN (Barcode)" required>
+                        <input type="number" id="new-price" placeholder="Price (₹)" min="500" step="0.01" required>
+                        <input type="number" id="new-stock" placeholder="Stock Quantity" min="1" required>
+                        <input type="text" id="new-cover" placeholder="Cover Image URL (Optional)" class="form-span-2">
+                        <button type="submit" class="btn btn-primary form-span-2">Add / Update Book</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- CART + PAYMENT COLUMN -->
+            <div class="cart-column">
+                <div class="card" id="cart-sticky-wrapper">
+                    <h2 class="card-title">🛒 Point of Sale (POS)</h2>
+                    
+                    <div id="cart-items" class="cart-items-container">
+                        <p id="cart-empty-msg" class="cart-empty-msg">Scan a book or search to start a sale.</p>
+                    </div>
+
+                    <div class="cart-summary">
+                        <div class="cart-total">
+                            <span class="total-label">Total:</span>
+                            <span id="cart-total" class="total-amount">₹0.00</span>
+                        </div>
+
+                        <!-- PAYMENT METHOD SECTION -->
+                        <div class="payment-section">
+                            <label for="payment-method" class="payment-label">Select Payment Method:</label>
+                            <select id="payment-method" class="payment-select">
+                                <option value="">-- Choose Payment Method --</option>
+                                <option value="Cash">💵 Cash</option>
+                                <option value="Card">💳 Card</option>
+                                <option value="UPI">📱 UPI</option>
+                                <option value="Wallet">👛 Wallet</option>
+                            </select>
+                        </div>
+
+                        <button id="checkout-btn" class="btn btn-success" disabled>Process Payment</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,219 @@
+:root {
+    --color-primary: #007bff;
+    --color-success: #28a745;
+    --color-danger: #dc3545;
+    --color-gray: #e9ecef;
+    --color-light: #f8f9fa;
+    --color-dark: #333;
+    --shadow: 0 4px 12px rgba(0,0,0,0.1);
+    --radius: 8px;
+}
+
+body {
+    font-family: "Segoe UI", sans-serif;
+    background: var(--color-light);
+    color: var(--color-dark);
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.main-title {
+    text-align: center;
+    font-size: 2.3rem;
+    margin-bottom: 25px;
+    color: #444;
+}
+
+.main-layout {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+}
+
+.inventory-column {
+    flex: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.cart-column {
+    flex: 1;
+    min-width: 320px;
+}
+
+.card {
+    background: #fff;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 24px;
+}
+
+.card-title {
+    font-size: 1.6rem;
+    font-weight: 600;
+    margin-bottom: 18px;
+}
+
+/* Input and Form */
+input, select {
+    width: 100%;
+    padding: 10px;
+    font-size: 1rem;
+    border: 1px solid var(--color-gray);
+    border-radius: 6px;
+    outline: none;
+}
+
+input:focus, select:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 4px rgba(0,123,255,0.3);
+}
+
+.add-book-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+.form-span-2 {
+    grid-column: span 2;
+}
+
+/* Buttons */
+.btn {
+    border: none;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+    padding: 10px 16px;
+}
+
+.btn-primary {
+    background: var(--color-primary);
+    color: white;
+}
+.btn-primary:hover { background: #0056b3; }
+
+.btn-success {
+    background: var(--color-success);
+    color: white;
+}
+.btn-success:hover { background: #218838; }
+
+.btn-danger {
+    background: var(--color-danger);
+    color: white;
+    padding: 6px 10px;
+}
+.btn-danger:hover { background: #c82333; }
+
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Book List */
+#book-list {
+    max-height: 600px;
+    overflow-y: auto;
+}
+
+.book-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    border-bottom: 1px solid var(--color-gray);
+    padding: 16px 0;
+}
+
+.book-cover {
+    width: 70px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+.book-info {
+    flex-grow: 1;
+}
+
+.book-title {
+    font-size: 1.05rem;
+    font-weight: 600;
+}
+.book-author, .book-isbn {
+    color: #666;
+    font-size: 0.9rem;
+}
+.book-price {
+    font-weight: bold;
+    color: var(--color-primary);
+}
+.book-stock {
+    font-size: 0.9rem;
+    color: #666;
+}
+.out-of-stock {
+    color: var(--color-danger);
+    font-weight: 600;
+}
+
+/* Cart */
+#cart-sticky-wrapper { position: sticky; top: 20px; }
+
+.cart-items-container {
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--color-gray);
+}
+
+.cart-summary {
+    border-top: 2px solid var(--color-gray);
+    padding-top: 20px;
+    margin-top: 20px;
+}
+
+.cart-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 1.2rem;
+    margin-bottom: 16px;
+}
+
+/* Payment Section */
+.payment-section {
+    margin-bottom: 20px;
+}
+
+.payment-label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.payment-select {
+    width: 100%;
+    font-size: 1rem;
+}
+
+.cart-empty-msg {
+    text-align: center;
+    color: #888;
+    font-size: 1.05rem;
+    padding: 40px 0;
+}
